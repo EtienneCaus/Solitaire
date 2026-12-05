@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://bhsubuumrwsr5"]
+
+[ext_resource type="PackedScene" uid="uid://cx1omlansos0q" path="res://deck.tscn" id="1_jd0nb"]
+[ext_resource type="Script" uid="uid://ck0j6nm2rihl4" path="res://Table.cs" id="1_v5i0k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjl2i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67vji"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jry6c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhh2s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64sdq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ormek"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ibia0"]
+
+[node name="Table" type="Node2D" unique_id=861042510]
+script = ExtResource("1_v5i0k")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=116524977]
+anchor_mode = 0
+zoom = Vector2(1.85, 1.85)
+
+[node name="1" type="Panel" parent="." unique_id=1196051869 groups=["field"]]
+offset_left = 32.0
+offset_top = 140.0
+offset_right = 96.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vjl2i")
+
+[node name="2" type="Panel" parent="." unique_id=1807014493 groups=["field"]]
+offset_left = 114.0
+offset_top = 140.0
+offset_right = 178.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_67vji")
+
+[node name="3" type="Panel" parent="." unique_id=1182812432 groups=["field"]]
+offset_left = 196.0
+offset_top = 140.0
+offset_right = 260.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jry6c")
+
+[node name="4" type="Panel" parent="." unique_id=1696142135 groups=["field"]]
+offset_left = 278.0
+offset_top = 140.0
+offset_right = 342.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bhh2s")
+
+[node name="5" type="Panel" parent="." unique_id=213438091 groups=["field"]]
+offset_left = 360.0
+offset_top = 140.0
+offset_right = 424.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_64sdq")
+
+[node name="6" type="Panel" parent="." unique_id=1969819545 groups=["field"]]
+offset_left = 442.0
+offset_top = 140.0
+offset_right = 506.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ormek")
+
+[node name="7" type="Panel" parent="." unique_id=1978494976 groups=["field"]]
+offset_left = 524.0
+offset_top = 140.0
+offset_right = 588.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ibia0")
+
+[node name="A1" type="Panel" parent="." unique_id=1817894448 groups=["piles"]]
+offset_left = 278.0
+offset_top = 20.0
+offset_right = 342.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="A2" type="Panel" parent="." unique_id=589514504 groups=["piles"]]
+offset_left = 360.0
+offset_top = 20.0
+offset_right = 424.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="A3" type="Panel" parent="." unique_id=224382956 groups=["piles"]]
+offset_left = 442.0
+offset_top = 20.0
+offset_right = 506.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="A4" type="Panel" parent="." unique_id=63075537 groups=["piles"]]
+offset_left = 524.0
+offset_top = 20.0
+offset_right = 588.0
+offset_bottom = 108.0
+mouse_filter = 2
+
+[node name="deck" parent="." unique_id=32459801 instance=ExtResource("1_jd0nb")]
+position = Vector2(64, 64)

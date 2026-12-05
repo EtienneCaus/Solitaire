@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cx1omlansos0q"]
+
+[ext_resource type="Script" uid="uid://6fdc1hc0n67q" path="res://Deck.cs" id="1_nxs2u"]
+[ext_resource type="Texture2D" uid="uid://dc8njdal5n25t" path="res://cards.png" id="2_f0yuw"]
+
+[node name="deck" type="Node2D" unique_id=32459801]
+script = ExtResource("1_nxs2u")
+
+[node name="count" type="Label" parent="." unique_id=1016842683]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = 45.0
+offset_right = 32.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "54"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="stock" type="Panel" parent="." unique_id=1731378333]
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 32.0
+offset_bottom = 44.0
+mouse_filter = 1
+
+[node name="card1" type="Sprite2D" parent="stock" unique_id=1167444104]
+position = Vector2(32, 44)
+texture = ExtResource("2_f0yuw")
+region_enabled = true
+region_rect = Rect2(128, 352, 64, 88)
+
+[node name="card2" type="Sprite2D" parent="stock" unique_id=389990920]
+position = Vector2(31, 43)
+texture = ExtResource("2_f0yuw")
+region_enabled = true
+region_rect = Rect2(128, 352, 64, 88)
+
+[node name="upcard" type="Panel" parent="." unique_id=879239309]
+offset_left = 50.0
+offset_top = -44.0
+offset_right = 114.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[connection signal="gui_input" from="stock" to="." method="On_panel_gui_input"]
