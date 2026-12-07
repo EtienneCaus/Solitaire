@@ -29,4 +29,9 @@ public partial class Table : Node2D
             }
         }
     }
+
+    public void On_new_game_pressed()
+    {
+        GetTree().ReloadCurrentScene();
+    }
 }

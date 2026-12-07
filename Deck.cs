@@ -59,18 +59,26 @@ public partial class Deck : Node2D
         {
             if(count>0)
             {
-                count--;
-                GetNode<Label>("count").Text = count.ToString();
-                
-                Card newCard = cardScene.Instantiate<Card>();
-                newCard.Build(stock.Pop());
-                upcard.Push(newCard);
-                GetNode("upcard").AddChild(newCard);
-                newCard.Position = Vector2.Zero;
-                if(count == 1)
-                    GetNode<Sprite2D>("stock/card2").Visible = false;
-                else if(count <= 0)
-                    GetNode<Sprite2D>("stock/card1").Visible = false;
+                foreach(Card c in GetNode("upcard").GetChildren())
+                        c.Position = Vector2.Zero;
+                for(int x = 0; x < 3; x++)
+                {
+                    if(count>0)
+                    {
+                        count--;
+                        GetNode<Label>("count").Text = count.ToString();
+                        
+                        Card newCard = cardScene.Instantiate<Card>();
+                        newCard.Build(stock.Pop());
+                        upcard.Push(newCard);
+                        GetNode("upcard").AddChild(newCard);
+                        newCard.Position = new Vector2(x*16,0); //Vector2.Zero;
+                        if(count == 1)
+                            GetNode<Sprite2D>("stock/card2").Visible = false;
+                        else if(count <= 0)
+                            GetNode<Sprite2D>("stock/card1").Visible = false; 
+                    }
+                }
             }
             else if (count == 0)
             {

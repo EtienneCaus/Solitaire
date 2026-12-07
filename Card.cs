@@ -37,12 +37,17 @@ public partial class Card : Panel
                 GetNode<Sprite2D>("Sprite2D").RegionRect = new Rect2(64 * (value - 1), 88 * color, 64, 88);
                 return;
             }
-            dragging = true;
-            jumped = false;
-            position = Position;
-            offset = GlobalPosition - GetGlobalMousePosition();
-            ZIndex = 100; // Safe ZIndex so child cards don't overflow CanvasItemZMax
-            GetViewport().SetInputAsHandled();
+            else if (faceUp)
+            {
+                if(GetParent().GetParent() is Deck && GetParent().GetChild<Card>(-1) != this)
+                    return;
+                dragging = true;
+                jumped = false;
+                position = Position;
+                offset = GlobalPosition - GetGlobalMousePosition();
+                ZIndex = 100; // Safe ZIndex so child cards don't overflow CanvasItemZMax
+                GetViewport().SetInputAsHandled();
+            }
         }
     }
 
