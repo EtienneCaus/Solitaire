@@ -61,7 +61,9 @@ public partial class Deck : Node2D
             {
                 foreach(Card c in GetNode("upcard").GetChildren())
                         c.Position = Vector2.Zero;
-                for(int x = 0; x < 3; x++)
+
+                int y = int.Parse(GetNode<Label>("%CardDraw").Text);
+                for(int x = 0; x < y; x++)
                 {
                     if(count>0)
                     {

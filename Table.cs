@@ -34,4 +34,11 @@ public partial class Table : Node2D
     {
         GetTree().ReloadCurrentScene();
     }
+    public void On_card_option_pressed()
+    {
+        if(GetNode<Label>("%CardDraw").Text == "3")
+            GetNode<Label>("%CardDraw").Text = "1";
+        else
+            GetNode<Label>("%CardDraw").Text = "3";
+    }
 }
