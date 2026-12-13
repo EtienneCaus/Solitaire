@@ -3,10 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://dc8njdal5n25t" path="res://cards.png" id="1_kikvd"]
 [ext_resource type="Script" uid="uid://bav33a4nw2ld2" path="res://Card.cs" id="1_rjlel"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhlwu"]
+
 [node name="Card" type="Panel" unique_id=1983426367 groups=["cards"]]
 offset_right = 64.0
 offset_bottom = 88.0
 mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bhlwu")
 script = ExtResource("1_rjlel")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1645598519]

@@ -5,7 +5,6 @@ using System.Collections.Generic;
 public partial class Deck : Node2D
 {
     private PackedScene cardScene = GD.Load<PackedScene>("res://card.tscn");
-    //Card[] cards = new Card[54];
     Stack<Card> stock = new Stack<Card>();
     Stack<Card> upcard = new Stack<Card>();
     int count = 52;

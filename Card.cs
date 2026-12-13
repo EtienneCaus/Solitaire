@@ -14,7 +14,7 @@ enum Color
 public partial class Card : Panel
 {
     private int color, value;
-    private bool dragging, faceUp = true, jumped = false;
+    private bool playable = true, dragging, faceUp = true, jumped = false;
     private Vector2 offset, position;
 
     public override void _Ready()
@@ -37,7 +37,7 @@ public partial class Card : Panel
                 GetNode<Sprite2D>("Sprite2D").RegionRect = new Rect2(64 * (value - 1), 88 * color, 64, 88);
                 return;
             }
-            else if (faceUp)
+            else if (faceUp && playable)
             {
                 if(GetParent().GetParent() is Deck && GetParent().GetChild<Card>(-1) != this)
                     return;
@@ -79,7 +79,7 @@ public partial class Card : Panel
                 if (((panel.IsInGroup("field") && panel.GetChildCount() == 0) || (
                     panel.IsInGroup("piles") && ((panel.GetChildCount() == 0 && value == 1) || (
                     panel.GetChildCount() > 0 && panel.GetChild<Card>(-1).getColor() == color &&
-                    panel.GetChild<Card>(-1).getValue() == value - 1)))) && !jumped)
+                    panel.GetChild<Card>(-1).getValue() == value - 1)) && GetCard() is null)) && !jumped)
                 {
                     jumped = true;
                     if (GetParent().GetParent() is Deck)
@@ -87,10 +87,12 @@ public partial class Card : Panel
 
                     Reparent(panel, false);
                     Reposition();
+
+                    GetTree().Root.GetNode<Table>("Table").AllOnFoundation();
                     break;
                 }
                 else if (panel is Card targetCard && targetCard.GetParent().GetParent() is not Deck &&
-                    targetCard.faceUp is true &&
+                    !targetCard.GetParent().IsInGroup("piles") && targetCard.faceUp is true &&
                     targetCard.GetCard() is null && (CheckJoker(targetCard) || 
                     targetCard.getColor() % 2 == 0 != (color % 2 == 0) &&
                     targetCard.getValue() == value + 1) && !jumped)
@@ -157,6 +159,12 @@ public partial class Card : Panel
                 return card;
         }
         return null;
+    }
+
+    public void Freeze(int order = 0)
+    {
+        ZIndex += order;
+        playable = false;
     }
 
     private bool CheckJoker(Card card)

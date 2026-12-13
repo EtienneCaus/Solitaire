@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class Table : Node2D
 {
@@ -40,5 +42,38 @@ public partial class Table : Node2D
             GetNode<Label>("%CardDraw").Text = "1";
         else
             GetNode<Label>("%CardDraw").Text = "3";
+    }
+
+    public void AllOnFoundation()
+    {
+        List<Card> cards = new List<Card>();
+        int count = 0;       
+        for(int x = 1; x<=4; x++)
+        {
+            foreach(Card card in GetNode<Panel>("A"+x).GetChildren().OfType<Card>())
+            {
+                cards.Add(card);
+                count++;
+            }   
+        }
+        if(count == 52)
+            Cascade(cards);
+    }
+    public void Cascade(List<Card> cards)
+    {
+        for (int i = 0; i < cards.Count; i++)
+        {
+            Card card = cards[i];
+            float delay = 1 + i * 0.05f;
+            card.Freeze(i);
+
+            Tween t1 = CreateTween();
+            t1.TweenInterval(delay);
+            t1.TweenProperty(card, "offset_top", card.OffsetTop + (GD.Randf() * 250f), 0.5f)
+            .SetTrans(Tween.TransitionType.Linear).SetEase(Tween.EaseType.Out);
+            t1.Parallel().TweenProperty(card, "offset_left", card.OffsetLeft - (GD.Randf() * 200f), 0.5f)
+            .SetTrans(Tween.TransitionType.Linear).SetEase(Tween.EaseType.Out);
+            t1.Parallel().TweenProperty(card, "rotation", GD.Randf() * 4f - 2f, 0.5f);
+        }
     }
 }
