@@ -2,14 +2,14 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-enum Color
+/*enum Color
 {
     SPADE,
     HEART,
     CLUB,
     DIAMOND,
     JOKER,
-}
+}*/
 
 public partial class Card : Panel
 {
@@ -41,6 +41,12 @@ public partial class Card : Panel
             {
                 if(GetParent().GetParent() is Deck && GetParent().GetChild<Card>(-1) != this)
                     return;
+                if(mouseButton.DoubleClick && color != 4) //Handles double click
+                {
+                    AutoMove();
+                    GetViewport().SetInputAsHandled();
+                    return;
+                }
                 dragging = true;
                 jumped = false;
                 position = Position;
@@ -159,6 +165,47 @@ public partial class Card : Panel
                 return card;
         }
         return null;
+    }
+
+    public void AutoMove()
+    {
+        for(int x = 1; x<=4; x++)
+        {
+            Panel panel = GetTree().Root.GetNode("Table").GetNode<Panel>("A"+x);
+            if(panel.GetChildCount() == 0 && value == 1 || (
+                panel.GetChildCount() > 0 &&
+                panel.GetChild<Card>(-1).getColor() == color &&
+                panel.GetChild<Card>(-1).getValue() == value-1))
+            {
+                if (GetParent().GetParent() is Deck)
+                        GetParent().GetParent<Deck>().Pop();
+                Reparent(panel, false);
+                Reposition();
+
+                GetTree().Root.GetNode<Table>("Table").AllOnFoundation();
+                return;
+            }
+        }
+        for(int x = 1; x<=7; x++)
+        {
+            Panel panel = GetTree().Root.GetNode("Table").GetNode<Panel>(x.ToString());
+            if(panel.GetChildCount() > 0)
+            {
+                Card topCard = panel.GetChild<Card>(0);
+                while(topCard.GetCard() is not null)
+                    topCard = topCard.GetCard();
+
+                if(topCard.getColor() % 2 == 0 != (color % 2 == 0) &&
+                    topCard.getValue() == value + 1)
+                {
+                    if (GetParent().GetParent() is Deck)
+                            GetParent().GetParent<Deck>().Pop();
+                    Reparent(topCard, false);
+                    topCard.Reposition();
+                    return;
+                }
+            }
+        }
     }
 
     public void Freeze(int order = 0)

@@ -54,7 +54,7 @@ public partial class Table : Node2D
             {
                 cards.Add(card);
                 count++;
-            }   
+            }
         }
         if(count == 52)
             Cascade(cards);
