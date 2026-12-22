@@ -13,6 +13,8 @@ config_version=5
 config/name="Solitaire"
 run/main_scene="uid://bhsubuumrwsr5"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0.4, 0.011764706, 1)
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [display]
