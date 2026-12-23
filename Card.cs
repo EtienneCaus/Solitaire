@@ -173,7 +173,7 @@ public partial class Card : Panel
         {
             Panel panel = GetTree().Root.GetNode("Table").GetNode<Panel>("A"+x);
             if(panel.GetChildCount() == 0 && value == 1 || (
-                panel.GetChildCount() > 0 &&
+                panel.GetChildCount() > 0 && GetChildCount() <= 1 &&
                 panel.GetChild<Card>(-1).getColor() == color &&
                 panel.GetChild<Card>(-1).getValue() == value-1))
             {
@@ -196,7 +196,7 @@ public partial class Card : Panel
                     topCard = topCard.GetCard();
 
                 if(topCard.getColor() % 2 == 0 != (color % 2 == 0) &&
-                    topCard.getValue() == value + 1)
+                    topCard.getValue() == value + 1 && topCard.faceUp == true)
                 {
                     if (GetParent().GetParent() is Deck)
                             GetParent().GetParent<Deck>().Pop();
@@ -204,6 +204,14 @@ public partial class Card : Panel
                     topCard.Reposition();
                     return;
                 }
+            }
+            else if(panel.GetChildCount() == 0 && value == 13)
+            {
+                if (GetParent().GetParent() is Deck)
+                    GetParent().GetParent<Deck>().Pop();
+                Reparent(panel, false);
+                Reposition();
+                return;
             }
         }
     }
