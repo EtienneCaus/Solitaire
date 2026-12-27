@@ -168,7 +168,7 @@ public partial class Card : Panel
         else
             Position = new Vector2(0, 9);
 
-        position = GlobalPosition;
+        //position = GlobalPosition;
         GetCard()?.Reposition();
     }
 
@@ -193,7 +193,7 @@ public partial class Card : Panel
                 panel.GetChild<Card>(-1).getValue() == value-1))
             {
                 if (GetParent().GetParent() is Deck)
-                        GetParent().GetParent<Deck>().Pop();
+                    GetParent().GetParent<Deck>().Pop();
                 Reparent(panel, false);
                 Reposition();
 
