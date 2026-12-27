@@ -123,7 +123,7 @@ public partial class Card : Panel
                         GetParent().GetParent<Deck>().Pop();
 
                     Reparent(targetCard, false);
-                    Reposition();
+                    targetCard.Reposition(); //Reposition();
                     break;
                 }
             }
