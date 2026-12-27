@@ -15,7 +15,9 @@ public partial class Card : Panel
 {
     private int color, value;
     private bool playable = true, dragging, faceUp = true, jumped = false;
-    private Vector2 offset, position;
+    private Vector2 position; //, offset;
+    private float lastTapTime = 0f;
+    private float suppressUntil = 0f;   
 
     public override void _Ready()
     {
@@ -30,6 +32,12 @@ public partial class Card : Panel
         if (@event is InputEventMouseButton mouseButton &&
             mouseButton.ButtonIndex == MouseButton.Left && mouseButton.Pressed)
         {
+            if (Time.GetTicksMsec() / 1000f < suppressUntil)
+            {
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+
             if(!faceUp && GetCard() is null)
             {
                 faceUp = true;
@@ -41,16 +49,22 @@ public partial class Card : Panel
             {
                 if(GetParent().GetParent() is Deck && GetParent().GetChild<Card>(-1) != this)
                     return;
-                if(mouseButton.DoubleClick && color != 4) //Handles double click
+
+                float now = Time.GetTicksMsec() / 1000f;
+                bool isDoubleTap = (now - lastTapTime) < 0.3f;
+                lastTapTime = now;
+                //if(mouseButton.DoubleClick && color != 4) //Handles double click
+                if (isDoubleTap && color != 4)
                 {
                     AutoMove();
+                    suppressUntil = Time.GetTicksMsec() / 1000f + 0.1f;
                     GetViewport().SetInputAsHandled();
                     return;
                 }
                 dragging = true;
                 jumped = false;
                 position = Position;
-                offset = GlobalPosition - GetGlobalMousePosition();
+                //offset = GlobalPosition - GetGlobalMousePosition();
                 ZIndex = 100; // Safe ZIndex so child cards don't overflow CanvasItemZMax
                 GetViewport().SetInputAsHandled();
             }
@@ -63,7 +77,8 @@ public partial class Card : Panel
 
         if (@event is InputEventMouseMotion)
         {
-            GlobalPosition = GetGlobalMousePosition() + offset;
+            //GlobalPosition = GetGlobalMousePosition() + offset;
+            GlobalPosition += (@event as InputEventMouseMotion).Relative / GetViewport().GetCanvasTransform().Scale;
         }
         else if (@event is InputEventMouseButton mouseButton &&
                  mouseButton.ButtonIndex == MouseButton.Left && !mouseButton.Pressed)
