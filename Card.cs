@@ -132,6 +132,7 @@ public partial class Card : Panel
             if (!jumped)
                 Position = position;
             jumped = false;
+            RepositionAll();
         }
     }
 
@@ -167,10 +168,28 @@ public partial class Card : Panel
             Position = new Vector2(0, 18);
         else
             Position = new Vector2(0, 9);
-
-        //position = GlobalPosition;
+            
         GetCard()?.Reposition();
     }
+
+    private void RepositionAll()
+    {
+        Panel panel;
+        for(int x = 1; x <= 4; ++x)
+        {
+            panel = GetTree().Root.GetNode("Table").GetNode<Panel>("A"+x);
+            if(panel.GetChildCount() > 0)
+                foreach(Card card in panel.GetChildren())
+                    card.Reposition();
+        }
+        
+        for(int x = 1; x <= 7; ++x)
+        {
+            panel = GetTree().Root.GetNode("Table").GetNode<Panel>(x.ToString());
+            if(panel.GetChildCount() > 0 && panel.GetChild(0) is Card)
+                panel.GetChild<Card>(0).Reposition();
+        }
+    } 
 
     public Card GetCard()
     {
@@ -229,6 +248,7 @@ public partial class Card : Panel
                 return;
             }
         }
+        RepositionAll();
     }
 
     public void Freeze(int order = 0)
